@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        input{
+            width:100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2 id="logo">Shoplaza</h2>
+        <nav>
+            <ul>
+                <li class="li"><a href="#">About Us</a></li>
+                <li class="li"><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <form class="sign">
+        <div>
+            <label for="email"><strong>E-Mail:</strong></label>
+            <input id="email" type="email">
+        </div>
+        <br><br>
+        <label for="password"><strong>Password:</strong></label>
+        <input id="password" type="password">
+        <br>
+        <span>
+            <button type="submit">submit</button>
+            <button type="reset">reset</button>
+        </span>
+    </form>
+    <p style="color:rgb(199, 13, 3); font-size: 20px;"><b>Don't have acocount?!</b></p>
+    <button><a href="./signUp.html">Sign Up</a></button>
+
+    <script>
+        const Email = document.getElementById('email');
+        const password = document.getElementById('password');
+        var emailErrorMessage=document.createElement("span");
+        emailErrorMessage.textContent ="enter valid email address";
+        emailErrorMessage.style.color="red";
+        emailErrorMessage.style.display="none";
+        email.parentNode.appendChild(emailErrorMessage);
+
+        document.getElementById("email").addEventListener("blur", function(){
+            var email=this.value;
+            var regex = /^[a-zA-z0-9]+@[a-zA-z]+\.[a-zA-z]{2,}$/;
+            if(!regex.test(email)){
+                emailErrorMessage.style.display="block";
+                this.focus();
+            }
+            else{
+                emailErrorMessage.style.display="none";
+            }
+        })
+
+        document.getElementsByTagName("form")[0].addEventListener("submit",function(e){
+            e.preventDefault();
+            fetch("./users_data.json")
+            .then(response => response.json())
+            .then(data => {var users=data.users
+
+            var temp=JSON.parse(localStorage.getItem("users"));
+            if(temp==null) temp=[];
+            users.push(...temp);
+
+            var foundUser=users.find(user =>{ 
+                console.log(user.email,Email.value,user.password, password.value)
+                return user.email === Email.value && user.password === password.value
+            });
+            if(!foundUser){
+                alert("Invalid credentials");
+            }
+            else{
+                console.log("Logged in successfully");
+                window.location.href="./home.htm";
+            }
+            localStorage.setItem("users", JSON.stringify(users));
+        });
+        })
+    </script>
+</body>
+</html>

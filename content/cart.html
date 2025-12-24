@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./style.css">
+        <!-- إضافة رابط CDN لخطوط Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+        <style>
+            header{
+                border: 0;
+                justify-content: space-between;
+            }
+         </style>
+    </head>
+    <body>
+        <header>
+            <h2 style="font-size: 50px; font-family: fantasy; color: rgb(10, 73, 10);">Shoplaza</h2>
+             <a style="font-size: 50px;" href="./home.htm" title="home-page"><i class="fa-solid fa-house" style="color: #106016;"></i></a>
+        </header>
+        <main>
+
+        </main>
+        <script>
+            var cart=JSON.parse(localStorage.getItem("cart"));
+            if(!cart) cart=[];
+            cart.forEach(product => {
+                var item=document.createElement("div");
+                item.className="product";
+                item.innerHTML=`
+                    <img src="${product.image}" width="150">
+                    <h2>${product.name}</h2>
+                    <h2 style="color:green">Quantity: ${product.quantity}</h2>
+                    <h3>$${product.price*product.quantity}</h3>
+                    <button onclick="removeFromCart(${product.id})">Remove</button>
+                `;
+                document.querySelector("main").appendChild(item);
+            })
+            function removeFromCart(id){
+                cart=cart.filter(product => product.id!=id);
+                localStorage.setItem("cart",JSON.stringify(cart));
+                window.location.reload();
+            }
+        </script>
+        <center><button><a href="./payment.html">Buy Now</a></button></center>
+    </body>
+</html>

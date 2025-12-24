@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        input{
+            width:100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2 id="logo">Shoplaza</h2>
+        <nav>
+            <ul>
+                <li class="li"><a href="#">About Us</a></li>
+                <li class="li"><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <form class="sign">
+        <label for="name"><strong>Full Name:</strong></label>
+        <input id="name" type="text">
+        <br><br>
+        <div>
+            <label for="email"><strong>E-Mail:</strong></label>
+            <input id="email" type="email">
+            <br><br>
+            <input id="vEmail" placeholder="validate email" type="email">
+        </div>
+        <br><br>
+        <label for="password"><strong>Password:</strong></label>
+        <input id="password" type="password">
+        <br><br>
+        <input placeholder="validate password" type="password">
+        <br>
+        <span>
+            <button type="submit">submit</button>
+            <button type="reset">reset</button>
+        </span>
+    </form>
+    <script>
+        var email;
+        var emailFormatMessage=document.createElement("span");
+        emailFormatMessage.textContent = "Invalid email format!";
+        emailFormatMessage.style.color = "red";
+        emailFormatMessage.style.display="none";
+        document.getElementsByTagName("div")[0].appendChild(emailFormatMessage);
+
+        document.getElementById('email').addEventListener('blur', function() {
+            email = this.value;
+            var regex = /^[a-zA-Z0-9]+@[a-z]+\.[a-z]{2,}$/;
+            if (!regex.test(email)) {
+                emailFormatMessage.style.display="block";
+            }
+            else {
+                emailFormatMessage.style.display="none";
+            }
+        });
+
+        var emailMatchMessage=document.createElement("span");
+        emailMatchMessage.textContent = "Email addresses must match!";
+        emailMatchMessage.style.color = "red";
+        emailMatchMessage.style.display="none";
+        document.getElementsByTagName("div")[0].appendChild(emailMatchMessage);
+
+        document.getElementById('vEmail').addEventListener('blur', function() {
+            var vemail = this.value;
+            if(email!=vemail)
+            {
+                emailMatchMessage.style.display="block";
+            }
+            else{
+                emailMatchMessage.style.display="none";
+            }
+        });
+
+        document.getElementsByTagName("form")[0].addEventListener('submit', function(e){
+            e.preventDefault();
+            var users=JSON.parse(localStorage.getItem("users"));
+            if(users===null) users=[];
+
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+            var id=users.length+1;
+            users.push({id:id, name:name, email:email, password:password});
+            localStorage.setItem("users", JSON.stringify(users));
+            window.location.href="./home.htm";
+        })
+    </script>
+</body>
+</html>
